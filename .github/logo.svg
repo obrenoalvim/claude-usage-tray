@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="claude-usage-tray logo">
+<title>claude-usage-tray</title>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b1e29"/><stop offset="1" stop-color="#0b0c11"/></linearGradient>
+<radialGradient id="gl" cx=".28" cy=".22" r=".8"><stop offset="0" stop-color="#FBBF24" stop-opacity=".30"/><stop offset="1" stop-color="#FBBF24" stop-opacity="0"/></radialGradient>
+<linearGradient id="g" gradientUnits="userSpaceOnUse" x1="112" y1="96" x2="400" y2="416"><stop offset="0" stop-color="#7CF0B6"/><stop offset="1" stop-color="#FBBF24"/></linearGradient>
+</defs>
+<rect width="512" height="512" rx="112" fill="url(#bg)"/>
+<rect width="512" height="512" rx="112" fill="url(#gl)"/>
+<rect x="3" y="3" width="506" height="506" rx="109" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="6"/>
+<circle cx="256" cy="256" r="140" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="44"/><circle cx="256" cy="256" r="140" fill="none" stroke="url(#g)" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="598.2 879.6" transform="rotate(-90 256 256)"/><circle cx="256" cy="256" r="30" fill="url(#g)"/>
+</svg>

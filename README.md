@@ -1,14 +1,51 @@
-# claude-usage-tray
+<div align="center">
+
+<img src=".github/logo.svg" alt="Claude Usage Tray logo" width="120" height="120">
+
+# Claude Usage Tray
+
+**Your Claude Code 5-hour usage, always visible in the Windows tray.**<br>
+Green, orange or red at a glance, with an early warning when your weekly pace will hit the limit. You never open Claude Code just to check a number.
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/obrenoalvim/claude-usage-tray?style=flat&logo=github&color=fbbf24)](https://github.com/obrenoalvim/claude-usage-tray/stargazers)
+[![Windows](https://img.shields.io/badge/Windows-0078D6?logo=windows&logoColor=white)](#requirements)
+[![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?logo=powershell&logoColor=white)](scripts/taskbar-usage.ps1)
+
+**English** · [Português](README.pt.md)
+
+[What it shows](#what-it-shows) · [Quick start](#quick-start) · [Requirements](#requirements) · [Install](#install) · [Limitations](#limitations) · [FAQ](#faq)
+
+</div>
+
+---
 
 A Windows tray icon that shows your Claude Code 5-hour usage percentage. It updates on its own. You never open Claude Code just to check a number.
 
-Green under 70%. Orange from 70 to 89%. Red at 90% or above. Hover over it to see the exact percentage, when it resets, and your 7-day (weekly) usage.
+## What it shows
 
-The tray also watches your weekly consumption rate. If you're burning through it fast enough that you'll hit 100% **before** the natural weekly reset, the icon turns red early and the tooltip shows an estimated time to exhaustion - so you find out before you're stuck on a degraded model mid-task, not after.
+| Icon color | Meaning |
+|---|---|
+| Green | Under 70% of the 5-hour window |
+| Orange | 70% to 89% |
+| Red | 90% or above, or a weekly pace that will hit 100% before the reset |
+| Gray | Last known value, stale after 15 minutes with no active session |
+
+Hover over the icon to see the exact percentage, when it resets, and your 7-day (weekly) usage.
+
+The tray also watches your weekly consumption rate. If you're burning through it fast enough that you'll hit 100% **before** the natural weekly reset, the icon turns red early and the tooltip shows an estimated time to exhaustion. You find out before you're stuck on a degraded model mid-task, not after.
 
 Right-click the icon to switch between **Português** and **English**. The choice is saved and survives restarts.
 
-🇧🇷 [Leia em português abaixo](#-português)
+## Quick start
+
+1. Install the [claude-hud](https://github.com/jarrodwatts/claude-hud) plugin and set it as your statusline (see [Requirements](#requirements)).
+2. Clone this repo and open PowerShell in it.
+3. Run:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File install.ps1
+```
 
 ## Requirements
 
@@ -40,13 +77,13 @@ The script does four things:
 
 It never touches your credentials. It only reads the snapshot file that claude-hud already writes locally.
 
-## Uninstall
+### Uninstall
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File uninstall.ps1
 ```
 
-## Let an AI do it for you
+### Let an AI do it for you
 
 Point any Claude Code instance, or another coding agent, at this repo and ask something like:
 
@@ -61,61 +98,40 @@ Point any Claude Code instance, or another coding agent, at this repo and ask so
 
 ---
 
-## 🇧🇷 Português
+## FAQ
 
-Um ícone na bandeja do Windows que mostra o percentual de uso da sua janela de 5 horas no Claude Code. Ele atualiza sozinho. Você nunca precisa abrir o Claude Code só pra conferir um número.
+**Do I need a Pro or Max subscription?**
+Yes. Accounts that only use an API key get no rate-limit data, so the tray has no number to show.
 
-Verde abaixo de 70%. Laranja entre 70% e 89%. Vermelho a partir de 90%. Passe o mouse por cima pra ver o percentual exato, quando ele reseta, e o uso da janela semanal (7 dias).
+**Does it touch my credentials?**
+No. It only reads the snapshot file that claude-hud already writes locally.
 
-O ícone também acompanha a taxa de consumo semanal. Se o ritmo atual vai bater 100% **antes** do reset semanal natural, o ícone fica vermelho antes da hora e o tooltip mostra uma estimativa de quanto tempo falta pra esgotar - assim você descobre antes de ficar preso num modelo degradado no meio de uma tarefa, não depois.
+**Why is the icon gray?**
+No Claude Code session has run for 15 minutes, so the value is the last known one. It refreshes when a session runs again.
 
-Clica com o botão direito no ícone pra alternar entre **Português** e **English**. A escolha fica salva e sobrevive a reinícios.
+**How do I remove it?**
+Run `uninstall.ps1`, as shown under [Uninstall](#uninstall).
 
-### Pré-requisitos
+## More from the same author
 
-- Windows
-- [Claude Code](https://claude.com/claude-code) instalado, logado com assinatura **Pro ou Max** (conta só com API key não recebe dado de rate-limit, então o ícone nunca vai mostrar número)
-- Plugin [claude-hud](https://github.com/jarrodwatts/claude-hud) instalado **e configurado como sua statusline**. Só instalar o plugin não basta. Dentro do Claude Code, roda nessa ordem:
-  1. `/plugin marketplace add jarrodwatts/claude-hud`
-  2. `/plugin install claude-hud@claude-hud`
-  3. `/reload-plugins`
-  4. `/claude-hud:setup`
-  5. Reinicia o Claude Code por completo (não só reload) pra ele pegar a config nova de statusline
+- [**claude-terminal-hub**](https://github.com/obrenoalvim/claude-terminal-hub): a desktop app that lists your Claude Code sessions and resumes them in up to four terminal panes.
+- [**claude-code-wrapped**](https://github.com/obrenoalvim/claude-code-wrapped): turns your session history into a shareable poster.
+- [**zero-drift**](https://github.com/obrenoalvim/zero-drift): a skill that keeps long sessions grounded.
 
-  Se algum passo falhar, olha o [README do claude-hud](https://github.com/jarrodwatts/claude-hud#readme).
+## Contributing
 
-### Instalar
+Bug or idea? Open an issue or a PR. See [CONTRIBUTING.md](CONTRIBUTING.md) and the [changelog](CHANGELOG.md).
 
-Clona este repo, abre PowerShell nele e roda:
+## License
 
-```powershell
-powershell -ExecutionPolicy Bypass -File install.ps1
-```
+[MIT](LICENSE)
 
-O script faz quatro coisas:
+---
 
-1. Copia `scripts/taskbar-usage.ps1` pra `%USERPROFILE%\.claude\scripts\`
-2. Liga `externalUsageWritePath` no config do claude-hud, sem mexer no resto das suas configurações
-3. Registra o ícone pra abrir no login, pela pasta Startup do Windows
-4. Sobe o ícone na hora
+<div align="center">
 
-Ele não mexe em nenhuma credencial. Só lê o arquivo de snapshot que o claude-hud já escreve localmente.
+If the tray saved you from a surprise rate limit, a ⭐ helps other Claude Code users find it.
 
-### Desinstalar
+<sub>**Topics:** claude-code · claude · anthropic · claude-hud · system-tray · usage-monitor · usage-tracking · rate-limiting · windows · powershell</sub>
 
-```powershell
-powershell -ExecutionPolicy Bypass -File uninstall.ps1
-```
-
-### Deixa uma IA fazer por você
-
-Aponta qualquer instância de Claude Code, ou outro agente coding, pra este repo e pede algo como:
-
-> "Lê o README.md e o install.ps1 desse repo e replica a instalação aqui."
-
-O `install.ps1` é idempotente e comentado o bastante pra um agente seguir os mesmos passos na mão: copiar o script, editar o config.json do claude-hud, gerar o launcher .vbs, colocar na pasta Startup.
-
-### Limitações
-
-- O ícone só aparece no **monitor principal**. É limitação do Windows. Nenhum ícone de bandeja duplica num segundo monitor, nem os nativos.
-- O ícone só atualiza enquanto uma sessão do Claude Code roda, já que essa sessão é a única fonte do dado de rate-limit. Depois de 15 minutos sem sessão ativa, ele mostra o último percentual conhecido em cinza, marcado como antigo no tooltip. Só cai pro "-" se nunca teve nenhuma leitura.
+</div>
