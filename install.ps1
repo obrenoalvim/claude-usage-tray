@@ -50,7 +50,7 @@ $vbsContent = @"
 Set objShell = CreateObject("WScript.Shell")
 objShell.Run "powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File ""$trayScriptDest""", 0, False
 "@
-Set-Content -Path $vbsPath -Value $vbsContent -Encoding ASCII
+Set-Content -Path $vbsPath -Value $vbsContent -Encoding Unicode
 Write-Host "Launcher gerado em $vbsPath"
 
 # 5. register autostart

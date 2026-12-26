@@ -225,18 +225,19 @@ function Get-WeeklyExhaustWarning {
     $resetsAtMs = [DateTimeOffset]::Parse($ResetsAtRaw).ToUnixTimeMilliseconds()
     if ($exhaustAtMs -ge $resetsAtMs) { return $null }
 
-    $hrs = [int]($msToExhaust / 3600000)
-    $mins = [int](($msToExhaust % 3600000) / 60000)
+    $hrs = [math]::Floor($msToExhaust / 3600000)
+    $mins = [math]::Floor(($msToExhaust % 3600000) / 60000)
     return "${hrs}h${mins}m"
 }
 
 function Save-LastKnown {
     param([int]$FiveHourPct, $WeeklyPct)
-    if ($script:lastKnown -and $script:lastKnown.five_hour -eq $FiveHourPct -and $script:lastKnown.seven_day -eq $WeeklyPct) { return }
+    $at = (Get-Date).ToString("HH:mm")
+    if ($script:lastKnown -and $script:lastKnown.five_hour -eq $FiveHourPct -and $script:lastKnown.seven_day -eq $WeeklyPct -and $script:lastKnown.at -eq $at) { return }
     $script:lastKnown = [PSCustomObject]@{
         five_hour = $FiveHourPct
         seven_day = $WeeklyPct
-        at        = (Get-Date).ToString("HH:mm")
+        at        = $at
     }
     $script:lastKnown | ConvertTo-Json | Set-Content -Path $script:lastKnownPath
 }
@@ -279,7 +280,7 @@ function Update-Usage {
             $resetsAt = [DateTimeOffset]::Parse($json.five_hour.resets_at)
             $remaining = $resetsAt.ToUniversalTime() - [DateTimeOffset]::UtcNow
             if ($remaining.TotalMinutes -gt 0) {
-                $resetInfo = (T "ResetIn") -f [int]$remaining.TotalHours, $remaining.Minutes
+                $resetInfo = (T "ResetIn") -f [math]::Floor($remaining.TotalHours), $remaining.Minutes
             }
         }
 
@@ -296,7 +297,7 @@ function Update-Usage {
                 $weeklyResetsAt = [DateTimeOffset]::Parse($json.seven_day.resets_at)
                 $weeklyRemaining = $weeklyResetsAt.ToUniversalTime() - [DateTimeOffset]::UtcNow
                 if ($weeklyRemaining.TotalMinutes -gt 0) {
-                    $weeklyResetInfo = (T "WeekReset") -f [int]$weeklyRemaining.TotalHours, $weeklyRemaining.Minutes
+                    $weeklyResetInfo = (T "WeekReset") -f [math]::Floor($weeklyRemaining.TotalHours), $weeklyRemaining.Minutes
                 }
             }
 

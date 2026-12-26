@@ -18,6 +18,8 @@ Remove-Item (Join-Path $startupDir "taskbar-usage-launch.vbs") -Force
 # remove installed scripts
 Remove-Item (Join-Path $scriptsDir "taskbar-usage.ps1") -Force
 Remove-Item (Join-Path $scriptsDir "taskbar-usage-launch.vbs") -Force
+Remove-Item (Join-Path $scriptsDir ".tray-last-known.json") -Force
+Remove-Item (Join-Path $scriptsDir ".tray-lang") -Force
 
 Write-Host "Desinstalado. O claude-hud continua com externalUsageWritePath configurado (inofensivo);"
 Write-Host "pra tirar, edita $claudeConfigDir\plugins\claude-hud\config.json e remove essa chave."
