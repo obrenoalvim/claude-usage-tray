@@ -16,6 +16,8 @@ Verde, laranja ou vermelho num relance, com aviso antecipado quando o ritmo sema
 
 [O que mostra](#o-que-mostra) · [Início rápido](#início-rápido) · [Pré-requisitos](#pré-requisitos) · [Instalar](#instalar) · [Limitações](#limitações) · [Perguntas frequentes](#perguntas-frequentes)
 
+<img src=".github/social-preview.png" alt="claude-usage-tray: Your Claude Code usage, in the Windows tray." width="860">
+
 </div>
 
 ---

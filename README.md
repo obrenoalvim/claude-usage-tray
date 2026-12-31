@@ -16,6 +16,8 @@ Green, orange or red at a glance, with an early warning when your weekly pace wi
 
 [What it shows](#what-it-shows) · [Quick start](#quick-start) · [Requirements](#requirements) · [Install](#install) · [Limitations](#limitations) · [FAQ](#faq)
 
+<img src=".github/social-preview.png" alt="claude-usage-tray: Your Claude Code usage, in the Windows tray." width="860">
+
 </div>
 
 ---
